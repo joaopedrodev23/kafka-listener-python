@@ -1,0 +1,13 @@
+services:
+  kafka-listener:
+    build: .
+    container_name: kafka-listener
+    env_file:
+      - .env
+    environment:
+      KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS}
+      KAFKA_API_KEY: ${KAFKA_API_KEY}
+      KAFKA_API_SECRET: ${KAFKA_API_SECRET}
+      KAFKA_TOPIC: ${KAFKA_TOPIC}
+      KAFKA_GROUP_ID: ${KAFKA_GROUP_ID}
+      AUTO_OFFSET_RESET: ${AUTO_OFFSET_RESET:-earliest}
